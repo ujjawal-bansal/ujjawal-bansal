@@ -14,7 +14,7 @@
 
 ## About
 
-I build software that ends up in front of real users. Right now that means **QueueLite**, an OPD queue management system running in production at a clinic in Moradabad and handling 30–40 patients a day, and **Lexora AI**, a multi-stage LLM pipeline for essay grading and feedback.
+I build software that ends up in front of real users. Right now that means **QueueLite**, an OPD queue management system running in production at a clinic in Moradabad and handling 30–40 patients a day, and **Lexora AI**, an essay feedback tool that turns recurring mistakes into practice questions.
 
 - Computer Science and Engineering student, graduating in 2027
 - Core Organizer of **Stellaris 2026**, a pan-India hackathon with 1,600+ registrations, a $19,000 prize pool, and GitHub as gold sponsor
@@ -37,7 +37,7 @@ I build software that ends up in front of real users. Right now that means **Que
 **Frontend**
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
@@ -71,34 +71,25 @@ A clinic queue management system serving 30–40 patients daily at Dev Eye Care 
 
 `Java 21` · `Spring Boot` · `React` · `PostgreSQL` · `WhatsApp Cloud API`
 
-### Lexora AI
-An essay feedback pipeline that grades submissions, flags mistakes with exact quotes, and generates personalized practice questions.
+### [Lexora AI](https://github.com/ujjawal-bansal/Lexora-AI)
 
-- Three-stage architecture with isolated model calls per stage
-- Zod validation with `z.infer<>`-derived types across every AI boundary, so unvalidated or hallucinated output never reaches the database
-- Fixed eight-category mistake taxonomy enforced in both Postgres constraints and TypeScript unions, with deterministic routing in app logic (grammar to MCQ, structure to short response)
+An essay feedback tool for students and teachers.
 
-`SvelteKit` · `TypeScript` · `PostgreSQL` · `Groq`
+- Grouped mistakes into eight categories and mapped each category to multiple-choice or short-response practice.
+- Used Zod to validate model output and checked multiple-choice answers against keys stored in Postgres.
+- Added class mode for batches of 2–10 essays, with natural-language questions over class summaries.
 
-### Savoney
-A personal finance tracker covering transactions, budgets, and spending analytics.
+`Next.js` · `React` · `TypeScript` · `Supabase` · `Groq`
 
-- Five REST resource groups (auth, transactions, categories, budgets, analytics) built with Express and Mongoose
-- JWT authentication with protected routes and persistent session restore
-- Analytics dashboards built with Recharts for spending trends and budget progress
+### [Savoney](https://github.com/ujjawal-bansal/Savoney)
 
-`MongoDB` · `Express` · `React` · `Node.js`
+A personal finance tracker for transactions, budgets, savings goals and spending trends.
 
----
+- Shared Zod schemas between the React dashboard and Express API, with monetary amounts stored in integer minor units.
+- Used MongoDB aggregation pipelines for spending breakdowns and trends.
+- Implemented rotating refresh tokens and shared concurrent refresh requests through a single client-side promise.
 
-## GitHub Stats
-
-<!-- Replace YOUR-PROJECT below with your own Vercel deployment domain -->
-
-<p align="center">
-  <img height="160" src="https://YOUR-PROJECT.vercel.app/api?username=ujjawal-bansal&show_icons=true&theme=github_dark&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub stats" />
-  <img height="160" src="https://YOUR-PROJECT.vercel.app/api/top-langs/?username=ujjawal-bansal&layout=compact&theme=github_dark&hide_border=true&langs_count=8" alt="Top languages" />
-</p>
+`TypeScript` · `MongoDB` · `Express` · `React` · `Node.js`
 
 ---
 
