@@ -43,6 +43,7 @@ I build software that ends up in front of real users. Right now that means **Que
 
 **Backend and Data**
 
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -61,14 +62,14 @@ I build software that ends up in front of real users. Right now that means **Que
 
 ## Selected Work
 
-### QueueLite — in production
-Real-time OPD queue management for small Indian clinics. Live at Dev Eye Care, Moradabad, serving 30–40 patients daily.
+### [QueueLite](https://github.com/ujjawal-bansal/QueueLite) — in production
+A clinic queue management system serving 30–40 patients daily at Dev Eye Care in Moradabad. Patients can track their turn from home and get WhatsApp reminders.
 
-- Live queue updates over Socket.IO with a polling fallback for dropped connections
-- Daily-resetting token numbers made race-safe using PostgreSQL advisory locks
-- Role-based staff dashboard with JWT authentication and clinic-scoped access control for multi-clinic data isolation
+- The Spring Boot API issues daily token numbers and retries conflicts against a PostgreSQL unique index to prevent duplicates.
+- Patient pages refresh more often as their turn approaches. A shared 2.5-second queue snapshot keeps simultaneous requests from repeating the same database query.
+- Staff can call patients, reinsert late arrivals and schedule follow-ups from a single dashboard.
 
-`Node.js` · `React` · `PostgreSQL` · `Supabase` · `Socket.IO`
+`Java 21` · `Spring Boot` · `React` · `PostgreSQL` · `WhatsApp Cloud API`
 
 ### Lexora AI
 An essay feedback pipeline that grades submissions, flags mistakes with exact quotes, and generates personalized practice questions.
